@@ -1,23 +1,42 @@
 document.getElementById("form").addEventListener("submit",function(e){
-e.preventDefault();
+	e.preventDefault();
 
-let email=document.getElementById("email").value;
-let pass=document.getElementById("password").value;
-let confirm=document.getElementById("confirm").value;
-let msg=document.getElementById("msg");
+	let name = document.getElementById("name").value;
+	let email = document.getElementById("email").value;
+	let pass = document.getElementById("password").value;
+	let confirm = document.getElementById("confirm").value;
+	let msg = document.getElementById("message");
 
-if(pass.length < 8){
-msg.innerHTML="Password minimal 8 karakter";
-msg.style.color="red";
-return;
-}
+	// Reset pesan
+	msg.innerHTML = "";
+	msg.style.color = "red";
 
-if(pass !== confirm){
-msg.innerHTML="Password tidak cocok";
-msg.style.color="red";
-return;
-}
+	// Validasi nama
+	if(name.trim() === ""){
+		msg.innerHTML = "Nama harus diisi";
+		return;
+	}
 
-msg.innerHTML="Pendaftaran Berhasil";
-msg.style.color="green";
+	// Validasi email
+	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	if(!emailPattern.test(email)){
+		msg.innerHTML = "Email tidak valid";
+		return;
+	}
+
+	// Validasi password minimal 8 karakter
+	if(pass.length < 8){
+		msg.innerHTML="Password minimal 8 karakter";
+		return;
+	}
+
+	// Validasi konfirmasi password
+	if(pass !== confirm){
+		msg.innerHTML="Konfirmasi password tidak cocok";
+		return;
+	}
+
+	// Jika semua valid
+	msg.innerHTML="Pendaftaran Berhasil";
+	msg.style.color="green";
 });
